@@ -14,6 +14,10 @@ updates:
       prefix: chore
       include: scope
     registries: [github-packages]
+    ignore:
+      # typescript-eslint doesn't support TypeScript 7 yet. Remove this once it does.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
